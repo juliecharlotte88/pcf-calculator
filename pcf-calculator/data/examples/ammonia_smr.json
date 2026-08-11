@@ -1,0 +1,28 @@
+{
+  "product": "Ammonia",
+  "reference_flow": 1.0,
+  "reference_unit": "t",
+  "description": "Cradle-to-gate PCF of 1 t NH3 from a typical natural-gas steam methane reforming (SMR) plant, EU grid. Energy figures are typical values in line with the IEA Ammonia Technology Roadmap (~33 GJ natural gas per t NH3 including feedstock). Note: in SMR, feedstock carbon is released as process CO2; treating total natural gas as combusted therefore gives the correct Scope 1 total (carbon balance).",
+  "benchmark": {
+    "low": 1600,
+    "high": 2600,
+    "unit": "kg CO2e per t",
+    "label": "IEA band, gas-based SMR (cradle-to-gate)"
+  },
+  "inputs": [
+    {
+      "name": "Natural gas (feedstock + fuel)",
+      "kind": "fuel",
+      "amount": 33.0,
+      "unit": "GJ (LHV)",
+      "factor_key": "natural_gas_eu"
+    },
+    {
+      "name": "Grid electricity (imported)",
+      "kind": "electricity",
+      "amount": 80.0,
+      "unit": "kWh",
+      "factor_key": "electricity_eu"
+    }
+  ]
+}

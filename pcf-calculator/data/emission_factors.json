@@ -1,0 +1,115 @@
+{
+  "metadata": {
+    "description": "Emission factor database for the PCF calculator. Values are from public sources (DEFRA, IPCC, EEA) or are illustrative approximations. For commercial studies, replace with licensed data (ecoinvent, Sphera).",
+    "conventions": {
+      "value": "kg CO2e per stated unit, used for single-factor entries (materials, electricity, transport, steam)",
+      "combustion": "kg CO2e per stated unit, released on-site when a fuel is burned -> Scope 1",
+      "upstream": "kg CO2e per stated unit, well-to-tank/supply-chain emissions of a fuel -> Scope 3",
+      "data_quality": "Pedigree-style rating: 1 = measured site data ... 5 = rough estimate. Used for Monte Carlo uncertainty in a later phase."
+    }
+  },
+  "factors": {
+    "natural_gas_eu": {
+      "name": "Natural gas, EU supply mix",
+      "unit": "GJ (LHV)",
+      "combustion": 56.3,
+      "upstream": 8.6,
+      "source": "DEFRA 2025 (0.2025 kg CO2e/kWh NCV); DEFRA WTT",
+      "data_quality": 2
+    },
+    "electricity_eu": {
+      "name": "Grid electricity, EU average",
+      "unit": "kWh",
+      "value": 0.24,
+      "source": "EEA GHG emission intensity of electricity, approx. 2024",
+      "data_quality": 3
+    },
+    "electricity_us": {
+      "name": "Grid electricity, US average",
+      "unit": "kWh",
+      "value": 0.37,
+      "source": "EPA eGRID, approx. 2023",
+      "data_quality": 3
+    },
+    "electricity_cn": {
+      "name": "Grid electricity, China average",
+      "unit": "kWh",
+      "value": 0.55,
+      "source": "Approximate, national grid average",
+      "data_quality": 4
+    },
+    "steam_from_natural_gas": {
+      "name": "Purchased steam, natural gas boiler",
+      "unit": "GJ steam",
+      "value": 72.0,
+      "source": "Derived: natural gas (56.3 + 8.6) / 90% boiler efficiency",
+      "data_quality": 4
+    },
+    "diesel": {
+      "name": "Diesel (gas oil)",
+      "unit": "GJ (LHV)",
+      "combustion": 74.1,
+      "upstream": 16.1,
+      "source": "IPCC 2006 default; DEFRA WTT",
+      "data_quality": 2
+    },
+    "heavy_fuel_oil": {
+      "name": "Heavy fuel oil",
+      "unit": "GJ (LHV)",
+      "combustion": 77.4,
+      "upstream": 12.0,
+      "source": "IPCC 2006 default; upstream approx.",
+      "data_quality": 3
+    },
+    "hard_coal": {
+      "name": "Hard coal (anthracite/bituminous)",
+      "unit": "GJ (LHV)",
+      "combustion": 94.6,
+      "upstream": 10.0,
+      "source": "IPCC 2006 default; upstream approx.",
+      "data_quality": 3
+    },
+    "transport_truck_hgv": {
+      "name": "Road freight, average HGV",
+      "unit": "t.km",
+      "value": 0.09,
+      "source": "DEFRA 2025, average laden HGV",
+      "data_quality": 3
+    },
+    "transport_rail": {
+      "name": "Rail freight",
+      "unit": "t.km",
+      "value": 0.028,
+      "source": "DEFRA 2025",
+      "data_quality": 3
+    },
+    "transport_sea_tanker": {
+      "name": "Sea freight, chemical tanker",
+      "unit": "t.km",
+      "value": 0.008,
+      "source": "DEFRA 2025, approx.",
+      "data_quality": 3
+    },
+    "naphtha": {
+      "name": "Naphtha (cradle-to-gate)",
+      "unit": "kg",
+      "value": 0.62,
+      "source": "Illustrative, ecoinvent-style approximation",
+      "data_quality": 5
+    },
+    "sodium_chloride": {
+      "name": "Sodium chloride (cradle-to-gate)",
+      "unit": "kg",
+      "value": 0.15,
+      "source": "Illustrative approximation",
+      "data_quality": 5
+    },
+    "sulfuric_acid": {
+      "name": "Sulfuric acid (cradle-to-gate)",
+      "unit": "kg",
+      "value": 0.14,
+      "source": "Illustrative approximation",
+      "data_quality": 5
+    }
+  }
+}
